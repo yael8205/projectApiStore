@@ -5,9 +5,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Home_Fashion.Repositories
 {
-    public class orderRepository
+    public class orderRepository : IorderRepository
     {
-        StoreContext context = StoreContextFactory.CreateContext();
+        StoreContext context;
+        //= StoreContextFactory.CreateContext();
+        public orderRepository(StoreContext storeContext)
+        {
+            context = storeContext;
+        }
         public dynamic GetOrders()
         {
             var a = context.users.Include(x => x.orders)
@@ -19,6 +24,10 @@ namespace Home_Fashion.Repositories
                                })
                                .ToList();
             return a;
+        }
+        public List<orderDto> GetOrdersDto()
+        {
+            return context.orders.Select(c => new orderDto { userId = c.userId, productId = c.productId, qty = c.qty }).ToList();
         }
         //public List<OrderModel> GetCategory()
         //{
@@ -39,10 +48,10 @@ namespace Home_Fashion.Repositories
         //}
         //}
 
-        public void addOrderDto(int userId,int productId,int qty)
+        public void addOrderDto(orderDto orderDto)
         {
-          var  newOrder = new OrderModel {userId=userId,productId=productId,qty=qty };
-            context.orders.Add(newOrder);
+            var a = new OrderModel { userId = orderDto.userId, productId = orderDto.productId, qty = orderDto.qty };
+            context.orders.Add(a);
             context.SaveChanges();
         }
 

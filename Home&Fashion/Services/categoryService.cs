@@ -4,9 +4,14 @@ using Home_Fashion.Repositories;
 
 namespace Home_Fashion.Services
 {
-    public class categoryService
+    public class categoryService : IcategoryService
     {
-        private readonly categoryRepository _repository = new();
+        private readonly IcategoryRepository _repository;
+
+        public categoryService(IcategoryRepository icategoryRepository)
+        {
+            _repository = icategoryRepository;
+        }
 
         public List<CategoryModel> GetCategory()
         {
@@ -16,13 +21,13 @@ namespace Home_Fashion.Services
         {
 
             return _repository.GetCategoryDto();
-         
+
         }
 
         public void addCategory(CategoryModel category)
         {
             _repository.addCategory(category);
-           
+
         }
 
         public void addCategoryDto(categoryDto category)

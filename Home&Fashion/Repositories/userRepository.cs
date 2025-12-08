@@ -6,9 +6,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Home_Fashion.Repositories
 {
-    public class userRepository
+    public class userRepository : IuserRepository
     {
-        StoreContext context = StoreContextFactory.CreateContext();
+        StoreContext context;//= StoreContextFactory.CreateContext();
+        public userRepository(StoreContext storeContext)
+        {
+            context = storeContext;
+        }
         public int createUserByProc(userDto user)
         {
             var outputParam = new SqlParameter()
@@ -35,12 +39,12 @@ namespace Home_Fashion.Repositories
         }
         public bool tranCreate2Users(List<userDto> users)
         {
-            using var transaction = 
-       
+            using var transaction =
+
            context.Database.BeginTransaction();
             try
             {
-                foreach(var user in users)
+                foreach (var user in users)
                 {
                     var outputParam = new SqlParameter()
                     {
@@ -57,16 +61,16 @@ namespace Home_Fashion.Repositories
                             outputParam
                       };
                     context.Database.ExecuteSqlRaw(
-                    $" EXEC spaddUser @name , @userName , @email , @phone, @newUser OUTPUT ",parameters);
-            
+                    $" EXEC spaddUser @name , @userName , @email , @phone, @newUser OUTPUT ", parameters);
+
 
                 }
                 transaction.Commit();
                 return true;
             }
             catch
-             {
-                 transaction.Rollback();
+            {
+                transaction.Rollback();
                 return false;
             }
         }
@@ -82,7 +86,7 @@ namespace Home_Fashion.Repositories
             {
                 name = u.name,
                 userName = u.userName,
-                phone =u.phone,
+                phone = u.phone,
                 email = u.email
             }).ToList();
         }
@@ -94,20 +98,20 @@ namespace Home_Fashion.Repositories
         }
         public void addUserDto(userDto user)
         {
-            
-                var a = new userModel
-                {
-                 name=user.name,
-                 userName=user.userName,
-                  phone=user.phone,
-                   email=user.email,
-                   
-                };
 
-                context.users.Add(a);
-                context.SaveChanges();
+            var a = new userModel
+            {
+                name = user.name,
+                userName = user.userName,
+                phone = user.phone,
+                email = user.email,
 
-            
+            };
+
+            context.users.Add(a);
+            context.SaveChanges();
+
+
 
         }
 

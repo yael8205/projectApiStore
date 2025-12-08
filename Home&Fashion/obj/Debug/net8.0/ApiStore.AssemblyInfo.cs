@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ApiStore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bd0737a5aacd7b17c9b8594519fadf1ae802268")]
 [assembly: System.Reflection.AssemblyProductAttribute("ApiStore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ApiStore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -4,11 +4,14 @@ using Home_Fashion.Repositories;
 
 namespace Home_Fashion.Services
 {
-    public class userService
+    public class userService : IuserService
     {
-        private readonly userRepository _repository = new();
+        private readonly IuserRepository _repository;
 
-
+        public userService(IuserRepository iuserRepository)
+        {
+            _repository = iuserRepository;
+        }
         public int createUserByProc(userDto user)
         {
             return _repository.createUserByProc(user);
@@ -27,7 +30,7 @@ namespace Home_Fashion.Services
         }
         public void addUser(userModel user)
         {
-             _repository.addUser(user);
+            _repository.addUser(user);
         }
         public void addUserDto(userDto user)
         {

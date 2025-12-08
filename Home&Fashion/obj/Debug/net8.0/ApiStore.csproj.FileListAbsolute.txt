@@ -855,3 +855,5 @@ D:\Home&Fashion\Home&Fashion\obj\Debug\net8.0\ApiStore.pdb
 D:\Home&Fashion\Home&Fashion\obj\Debug\net8.0\ApiStore.genruntimeconfig.cache
 D:\Home&Fashion\Home&Fashion\obj\Debug\net8.0\ref\ApiStore.dll
 D:\Home&Fashion\Home&Fashion\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+E:\Home&Fashion\Home&Fashion\obj\Debug\net8.0\ApiStore.sourcelink.json
+D:\Home&Fashion\Home&Fashion\obj\Debug\net8.0\ApiStore.sourcelink.json

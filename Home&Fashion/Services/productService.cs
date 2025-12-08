@@ -3,10 +3,14 @@ using Home_Fashion.Models;
 using Home_Fashion.Repositories;
 namespace Home_Fashion.Services
 {
-    public class productService
+    public class productService : IproductService
     {
-        private readonly productRepository _repository = new();
+        private readonly IproductRepository _repository;// = new();
 
+        public productService(IproductRepository iproductRepository)
+        {
+            _repository = iproductRepository;
+        }
         public List<productModel> GetProduct()
         {
             return _repository.GetProduct();
@@ -25,8 +29,8 @@ namespace Home_Fashion.Services
         //}
         public List<productModel> GetProductsOrder()
         {
-            return _repository.GetProductsOrder();   
-                }
+            return _repository.GetProductsOrder();
+        }
         public List<productDto> GetProductsOrderDto()
         {
             return _repository.GetProductsOrderDto();

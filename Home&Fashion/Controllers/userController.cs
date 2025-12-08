@@ -11,7 +11,11 @@ namespace Home_Fashion.Controllers
     [ApiController]
     public class userController : ControllerBase
     {
-        private readonly userService _userService = new();
+        private readonly IuserService _userService ;
+        public userController(IuserService iuserService)
+        {
+            _userService = iuserService;
+        }
 
         [HttpPost]
         public IActionResult createUserByProc([FromBody] userDto user)

@@ -84,6 +84,16 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Home_Fashion.Controllers.OrderController",
+    "Method": "GetOrdersDto",
+    "RelativePath": "api/Order/ordersDto",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Home_Fashion.Controllers.ProductController",
     "Method": "GetProduct",
     "RelativePath": "api/Product",

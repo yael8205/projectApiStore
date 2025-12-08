@@ -1,5 +1,6 @@
 ﻿using Home_Fashion.Dto;
 using Home_Fashion.Models;
+using Home_Fashion.Repositories;
 using Home_Fashion.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +10,11 @@ namespace Home_Fashion.Controllers
     [ApiController]
     public class OrderController : Controller
     {
-        private readonly orderService _OrderServices = new();
+        private readonly IorderService _OrderServices ;
+        public OrderController(IorderService iorderService)
+        {
+            _OrderServices = iorderService;
+        }
         [HttpGet]
         [Route("orders")]
         public IActionResult GetOrders()
@@ -17,10 +22,17 @@ namespace Home_Fashion.Controllers
 
             return Ok(_OrderServices.GetOrders());
         }
+        [HttpGet]
+        [Route("ordersDto")]
+        public IActionResult GetOrdersDto()
+        {
+
+            return Ok(_OrderServices.GetOrdersDto());
+        }
         [HttpPost]
         public IActionResult addOrderDto([FromBody]  orderDto order)
         {
-            _OrderServices.addOrderDto(order.userId, order.productId, order.qty);
+            _OrderServices.addOrderDto(order);
             return Ok("successs to add new order");
         }
     }

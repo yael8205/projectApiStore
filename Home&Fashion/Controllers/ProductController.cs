@@ -1,5 +1,6 @@
 ﻿using Home_Fashion.Dto;
 using Home_Fashion.Models;
+using Home_Fashion.Repositories;
 using Home_Fashion.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -12,7 +13,11 @@ namespace Home_Fashion.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        private readonly productService _productService = new();
+        private readonly IproductService _productService ;
+        public ProductController(IproductService iproductService)
+        {
+            _productService = iproductService;
+        }
 
         [HttpGet]
         public IActionResult GetProduct()

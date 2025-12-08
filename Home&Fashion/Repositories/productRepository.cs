@@ -6,28 +6,34 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Home_Fashion.Repositories
 {
-    public class productRepository
+    public class productRepository : IproductRepository
     {
-        StoreContext context = StoreContextFactory.CreateContext();
-    
+        StoreContext context;
+            // = StoreContextFactory.CreateContext();
+
+        public productRepository(StoreContext storeContext)
+        {
+            context = storeContext;
+        }
+
         public List<productModel> GetProduct()
         {
-           return context.products.Where(x => x.isDeleted == false).ToList();
+            return context.products.Where(x => x.isDeleted == false).ToList();
         }
         public List<productDto> GetProductDto()
         {
-       
-            return context.products.Select(c =>new productDto
+
+            return context.products.Select(c => new productDto
             {
                 nameProduct = c.nameProduct,
                 costProduct = c.costProduct,
                 descreption = c.descreption,
-                categoryId=c.categoryId
+                categoryId = c.categoryId
             }).ToList();
         }
         public List<productModel> GetProductById(int id)
         {
-          return  context.products.Where(x => x.categoryId == id && x.isDeleted == false).ToList();
+            return context.products.Where(x => x.categoryId == id && x.isDeleted == false).ToList();
         }
         //????????
         //public List<productDto> GetProductByIdDto(int id)

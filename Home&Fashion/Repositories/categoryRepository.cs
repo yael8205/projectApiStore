@@ -5,11 +5,16 @@ using Microsoft.AspNetCore.DataProtection.KeyManagement.Internal;
 
 namespace Home_Fashion.Repositories
 {
-    public class categoryRepository
+    public class categoryRepository : IcategoryRepository
     {
-        StoreContext context = StoreContextFactory.CreateContext();
-        
-       public List<CategoryModel> GetCategory()
+        StoreContext context;
+        //= StoreContextFactory.CreateContext();
+        public categoryRepository(StoreContext storeContext)
+        {
+            context = storeContext; 
+        }
+
+        public List<CategoryModel> GetCategory()
         {
             return context.categories.ToList();
         }
@@ -18,7 +23,7 @@ namespace Home_Fashion.Repositories
 
             return context.categories.Select(k => new categoryDto
             {
-              categoryName=k.categoryName,
+                categoryName = k.categoryName,
             }).ToList();
         }
 
@@ -33,7 +38,7 @@ namespace Home_Fashion.Repositories
 
             var a = new CategoryModel
             {
-                categoryName=category.categoryName
+                categoryName = category.categoryName
             };
 
             context.categories.Add(a);
@@ -45,5 +50,5 @@ namespace Home_Fashion.Repositories
 
     }
 
-    
+
 }

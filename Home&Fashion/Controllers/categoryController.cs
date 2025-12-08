@@ -1,5 +1,6 @@
 ﻿using Home_Fashion.Dto;
 using Home_Fashion.Models;
+using Home_Fashion.Repositories;
 using Home_Fashion.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -10,7 +11,11 @@ namespace Home_Fashion.Controllers
     public class categoryController:ControllerBase
     {
       
-        private readonly categoryService _categoryService = new();
+        private readonly IcategoryService _categoryService ;
+        public categoryController(IcategoryService icategoryService )
+        {
+            _categoryService = icategoryService;
+        }
 
         [HttpGet]
         public IActionResult GetCategory()
